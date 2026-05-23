@@ -28,6 +28,12 @@ Follow the on-screen menu:
 - **4. Generate Report** — view monthly breakdowns, highest transaction, and total savings.
 - **5. Exit** — close the application.
 
+## CSV format & robustness
+
+- The app reads and writes `transactions.csv`. Dates are accepted in `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS` formats.
+- Amounts are parsed as numbers and written with two decimal places. Malformed rows (bad dates or amounts) are skipped with a warning when loading.
+- The report and filtering features use parsed datetimes for accurate sorting and range filtering.
+
 ## File Structure
 
 - `main.py` — application entry point and core logic
